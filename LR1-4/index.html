@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Самые большие млекопитающие</title>
+
+    <!-- Шрифт Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Внешний CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Внутренние стили (НЕ перезаписывают таблицу и кнопки) -->
+    <style>
+        body {
+            background: linear-gradient(to bottom, #dff3ff, #ffffff);
+            font-family: 'Inter', sans-serif !important;
+        }
+
+        h1::first-letter {
+            font-size: 200%;
+            color: #0055aa;
+        }
+
+        a:hover {
+            color: #ff6600;
+            text-decoration: underline;
+        }
+
+        input[type="text"] {
+            border: 2px solid #0088cc;
+        }
+
+        ul > li {
+            margin-bottom: 5px;
+        }
+
+        h2 + img {
+            border: 5px solid #004488;
+        }
+
+        /* Минимальное выравнивание формы */
+        form label {
+            display: inline-block;
+            width: 120px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        form textarea {
+            margin-top: 5px;
+        }
+
+        form button {
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 id="top">САМЫЕ БОЛЬШИЕ МЛЕКОПИТАЮЩИЕ ПЛАНЕТЫ ЗЕМЛЯ</h1>
+
+<h2>Киты и китообразные</h2>
+
+<img src="image/Jubarte.webp" width="400" height="300"
+     alt="Кит"
+     style="display:block; margin:0 auto; border-radius:20px; box-shadow:0 0 20px #004466;">
+
+<h2>Навигация</h2>
+
+<ul class="nav-list">
+    <li><a href="#top1">Текст</a></li>
+    <li><a href="#top2">Ближайшие родственники</a></li>
+    <li><a href="#top3">Габариты</a></li>
+    <li><a href="#top4">Видео</a></li>
+    <li><a href="#top5">Аудио</a></li>
+</ul>
+
+<p id="top1" class="main-text">
+    <strong>Синий кит — крупнейшее животное планеты.</strong>
+    <i>Синий кит</i> является крупнейшим современным млекопитающим...
+</p>
+
+<h2 id="top2">Ближайшие родственники:</h2>
+
+<ol class="relatives">
+    <li>Финвал</li>
+    <ul>
+        <li>Второй по величине кит</li>
+        <li>Длина до 27 м</li>
+    </ul>
+
+    <li>Северный сейвал</li>
+    <ul>
+        <li>Быстрый и стройный</li>
+        <li>Длина до 20 м</li>
+    </ul>
+
+    <li>Брайдов кит</li>
+    <ul>
+        <li>Тёплолюбивый вид</li>
+        <li>Длина 12–15 м</li>
+    </ul>
+</ol>
+
+<table class="whale-table">
+    <caption id="top3">Габариты</caption>
+    <thead>
+    <tr>
+        <th>Вид</th>
+        <th>Вес</th>
+        <th>Длина</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="row-blue-whale">
+        <td>Синий кит</td>
+        <td>120–150 тонн</td>
+        <td>25–30 метров</td>
+    </tr>
+    <tr class="row-fin-whale">
+        <td>Финвал</td>
+        <td>40–60 тонн</td>
+        <td>18–24 метра</td>
+    </tr>
+    <tr class="row-sei-whale">
+        <td>Сейвал</td>
+        <td>20–30 тонн</td>
+        <td>12–16 метров</td>
+    </tr>
+    </tbody>
+</table>
+
+<h2 id="top4">Видео</h2>
+
+<video width="640" height="360" controls poster="Jubarte.webp" class="media-block">
+    <source src="media/video.mp4" type="video/mp4">
+</video>
+
+<h2 id="top5">Аудио пения</h2>
+
+<audio controls autoplay muted loop class="media-block">
+    <source src="media/Sing.m4a">
+</audio>
+
+<h2>Форма обратной связи</h2>
+
+<form action="/submit_form.php" method="post">
+
+    <label for="name">Ваше имя:</label>
+    <input type="text" id="name" name="username" placeholder="Иван" required>
+    <br>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="useremail" required>
+    <br>
+
+    <label for="pass">Пароль:</label>
+    <input type="password" id="pass" name="password" minlength="6">
+    <br>
+
+    <p>Пол:</p>
+    <input type="radio" id="male" name="gender" value="male">
+    <label for="male">Мужской</label><br>
+
+    <input type="radio" id="female" name="gender" value="female">
+    <label for="female">Женский</label>
+    <br><br>
+
+    <input type="checkbox" id="subscribe" name="subscribe" checked>
+    <label for="subscribe">Подписаться на новости</label>
+    <br><br>
+
+    <label for="country">Страна:</label>
+    <select id="country" name="country">
+        <option value="ru">Россия</option>
+        <option value="by">Беларусь</option>
+        <option value="kz">Казахстан</option>
+    </select>
+    <br><br>
+
+    <label for="message">Сообщение:</label><br>
+    <textarea id="message" name="message" rows="4" cols="50"></textarea>
+    <br>
+
+    <button type="submit" class="btn">Отправить</button>
+    <button type="reset" class="btn">Очистить</button>
+
+</form>
+
+<a href="#top" class="back">Перейти к началу страницы</a>
+
+</body>
+</html>

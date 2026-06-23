@@ -1,0 +1,127 @@
+/* ВНЕШНИЙ ФАЙЛ CSS */
+
+/* Импорт второго файла */
+@import url("imported.css");
+
+/* Универсальный селектор */
+* {
+    box-sizing: border-box;
+}
+
+/* Навигация */
+.nav-list {
+    list-style-image: url("image/Юлий.webp");
+    font-size: 18px;
+}
+
+/* Заголовок */
+#top {
+    text-align: center;
+    color: #003366;
+    margin-bottom: 20px;
+}
+
+/* Таблица */
+.whale-table {
+    width: 70%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: #eef7ff;
+    border: 3px solid #002244;
+}
+
+.whale-table th {
+    background: #004477;
+    color: white;
+    font-weight: 600;
+    border: 2px solid #002244;
+}
+
+.whale-table td {
+    border: 2px solid #002244;
+    padding: 10px;
+}
+
+/* Раскраска строк */
+.row-blue-whale {
+    background: #cce6ff;
+}
+
+.row-fin-whale {
+    background: #d9f2e6;
+}
+
+.row-sei-whale {
+    background: #fff0cc;
+}
+
+/* Подсветка */
+.whale-table tr:hover {
+    background: #e0f0ff;
+    transition: 0.3s;
+}
+
+/* Изображения */
+img {
+    transition: transform 0.5s;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+/* Кнопки */
+.btn {
+    background: #0077cc;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+
+    /* Ripple */
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    background: #005599;
+}
+
+/* Ripple эффект */
+.btn:active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: ripple 0.5s ease-out;
+}
+
+@keyframes ripple {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(25);
+    }
+}
+
+/* Анимация медиа */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+.media-block {
+    animation: pulse 4s infinite;
+}
