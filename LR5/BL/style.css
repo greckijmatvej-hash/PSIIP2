@@ -1,0 +1,169 @@
+/* Чтобы padding и border входили в width/height */
+* {
+    box-sizing: border-box;
+}
+
+/* Общий фон и отступы */
+body {
+    background: #fffef0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Заголовок сайта */
+header {
+    background: #fff7d6;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 3px solid #665c00;
+    border-radius: 10px;
+}
+
+/* Меню */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+}
+
+nav li {
+    margin-bottom: 5px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #664600;
+    font-weight: bold;
+}
+
+/* Основной контент */
+main {
+    background: #ffffff;
+    padding: 20px;
+    border: 2px solid #fff200;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* Секции */
+section {
+    margin-bottom: 30px;
+    padding: 15px;
+    border: 2px solid #f2ffbc;
+    border-radius: 8px;
+    background: #fffdf7;
+}
+
+/* Картинки */
+section img {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: 15px auto;
+    border: 3px solid #8b8d3b;
+    border-radius: 10px;
+}
+
+/* Галерея (пока без flex!) */
+.gallery .images img {
+    margin-bottom: 15px;
+}
+
+/* Футер */
+footer {
+    background: #d1ffe0;
+    padding: 15px;
+    text-align: center;
+    border: 3px solid #e9f8b0;
+    border-radius: 10px;
+}
+
+/* Меню — теперь flex-контейнер */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+
+    display: flex;              /* включаем flex */
+    flex-direction: row;        /* направление — горизонтально */
+    gap: 15px;                  /* расстояние между пунктами */
+}
+
+.gallery .images {
+    display: flex;              /* включаем flex */
+    flex-direction: row;        /* картинки в ряд */
+    flex-wrap: wrap;            /* перенос строк */
+    gap: 20px;                  /* расстояние между картинками */
+    justify-content: center;    /* центрируем */
+}
+
+.gallery .images img {
+    width: 250px;
+    height: auto;
+
+    flex-grow: 1;               /* картинка может растягиваться */
+    flex-shrink: 1;             /* и сжиматься */
+    flex-basis: 200px;          /* базовый размер */
+
+    border: 3px solid #664d00;
+    border-radius: 10px;
+}
+
+#burger-toggle {
+    display: none;
+}
+
+.burger {
+    width: 30px;
+    height: 22px;
+    display: flex; /* ← раньше было none */
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.burger span {
+    display: block;
+    height: 4px;
+    background: #665c00;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+.menu {
+    display: none;
+    margin-top: 15px;
+}
+
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column; /* вертикальное меню */
+    gap: 10px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #574200;
+    font-weight: bold;
+}
+
+#burger-toggle:checked ~ .menu {
+    display: block;
+}
+
+#burger-toggle:checked + .burger span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+#burger-toggle:checked + .burger span:nth-child(2) {
+    opacity: 0;
+}
+
+#burger-toggle:checked + .burger span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}

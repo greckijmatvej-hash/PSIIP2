@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сумка COGNAC — карточка товара</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* ----- Размытый фон ----- */
+        .blur-background {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url("Сумка.jpg") no-repeat center/cover;
+            filter: blur(12px);
+            z-index: 0;
+            background-color: #b87c4f;
+        }
+
+        /* ----- Белая карточка ----- */
+        .product-card {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            width: 100%;
+            background: #fff;
+            border-radius: 24px;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 100px 1fr 300px;
+            gap: 24px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.2);
+        }
+
+        /* Миниатюры */
+        .product-thumbs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .product-thumbs img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .product-thumbs img.active-thumb { border-color: #b87c4f; }
+
+        /* Основное фото */
+        .product-main img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        /* Правая колонка — грид на 2 колонки */
+        .product-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Элементы на всю ширину */
+        .product-info h1,
+        .product-price,
+        .tabs,
+        .tab-content,
+        .btn-order {
+            grid-column: span 2;
+        }
+
+        /* Поля «Размер» и «Цвет» */
+        .field-group {
+            margin-bottom: 0;
+        }
+        .field-group label {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .field-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        /* Табы */
+        .tabs { display: flex; gap: 24px; margin: 20px 0 12px; border-bottom: 1px solid #e0e0e0; }
+        .tab-btn {
+            background: none; border: none;
+            font-size: 16px; font-weight: bold;
+            padding: 8px 0; cursor: pointer;
+            color: #777; transition: 0.2s; position: relative;
+        }
+        .tab-btn.active { color: #b87c4f; }
+        .tab-btn.active::after {
+            content: ''; position: absolute; bottom: -1px; left: 0;
+            width: 100%; height: 2px; background: #b87c4f;
+        }
+        .tab-content { font-size: 14px; line-height: 1.5; color: #333; margin: 12px 0 20px; }
+
+        /* Кнопка заказа (острая) */
+        .btn-order {
+            display: inline-block; width: 100%; text-align: center;
+            background: #1a1a1a; color: #fff;
+            padding: 14px 0; font-weight: bold;
+            border-radius: 0;
+            transition: 0.2s;
+            margin-top: 10px; font-size: 16px;
+            cursor: pointer; text-decoration: none;
+        }
+        .btn-order:hover { background: #b87c4f; }
+
+        /* ----- Форма заказа ----- */
+        .order-form {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            width: 100%;
+            margin: 40px auto;
+            background: linear-gradient(to top, #ffd600, #ff8a00);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            color: #fff;
+        }
+        .hidden-form { display: none; }
+        :target.hidden-form { display: block; }
+        .order-form h2 { font-size: 22px; margin-bottom: 20px; }
+
+        /* Две колонки для формы */
+        .form-two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        .form-col-left,
+        .form-col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .form-row { display: flex; flex-direction: column; gap: 6px; }
+        .form-row input,
+        .form-row select,
+        .form-row textarea {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+            color: #333;
+            width: 100%;
+        }
+        .form-row select { cursor: pointer; }
+        .form-row textarea { min-height: 80px; }
+        ::placeholder {
+            color: #999;
+            font-weight: normal;
+        }
+
+        /* Кастомный input file: чёрная кнопка справа */
+        .custom-file-upload {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-direction: row-reverse;
+            justify-content: flex-start;
+        }
+        .file-label {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .file-label input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .file-button {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 0;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            border: none;
+        }
+        .file-button:hover { background: #b87c4f; }
+        .file-name {
+            font-size: 14px;
+            color: #fff;
+            background: rgba(0,0,0,0.3);
+            padding: 8px 12px;
+            border-radius: 6px;
+            flex: 1;
+            text-align: left;
+        }
+
+        /* Кнопка отправки в правой колонке */
+        .form-col-right .btn-submit {
+            background: #d32f2f;
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 14px 0;
+            border-radius: 0;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 0;
+        }
+        .form-col-right .btn-submit:hover { background: #b71c1c; }
+
+        /* Адаптивность */
+        @media (max-width: 650px) {
+            .form-two-columns {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .product-info { gap: 12px; }
+            .custom-file-upload {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .file-button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Размытый фон -->
+    <div class="blur-background"></div>
+
+    <!-- Карточка товара -->
+    <div class="product-card">
+        <div class="product-thumbs">
+            <img src="Сумка.jpg" data-img="Сумка.jpg" alt="Вид 1">
+            <img src="Сумка 2.png" data-img="Сумка 2.png" alt="Вид 2">
+            <img src="Сумка 3.png" data-img="Сумка 3.png" alt="Вид 3">
+            <img src="Сумка 4.png" data-img="Сумка 4.png" alt="Вид 4">
+        </div>
+
+        <div class="product-main">
+            <img id="mainProductImage" src="Сумка 5.png" alt="Сумка COGNAC">
+        </div>
+
+        <div class="product-info">
+            <h1>СУМКА COGNAC</h1>
+            <div class="product-price">€ 345</div>
+
+            <div class="field-group">
+                <label>Размер</label>
+                <select>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label>Цвет</label>
+                <select>
+                    <option>Коньяк</option>
+                    <option>Чёрный</option>
+                </select>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="desc">Описание</button>
+                <button class="tab-btn" data-tab="manufacture">Изготовление</button>
+            </div>
+
+            <div class="tab-content" id="tabContent"></div>
+
+            <a href="#order-form" class="btn-order">ЗАКАЗАТЬ</a>
+        </div>
+    </div>
+
+    <!-- Форма заказа (скрыта, пока не кликнут по кнопке) -->
+    <section id="order-form" class="order-form hidden-form">
+        <h2>Сделать заказ:</h2>
+        <form>
+            <div class="form-two-columns">
+                <!-- Левая колонка -->
+                <div class="form-col-left">
+                    <div class="form-row">
+                        <select required>
+                            <option value="" disabled selected>Физическое лицо?</option>
+                            <option>Да</option>
+                            <option>Нет</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" placeholder="Фамилия, Имя, Отчество *" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="tel" placeholder="Контактный телефон *" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="email" placeholder="E-mail *" required>
+                    </div>
+                    <div class="form-row">
+                        <select>
+                            <option value="" disabled selected>Выбор варианта оплаты</option>
+                            <option>Карта</option>
+                            <option>Наличные</option>
+                            <option>Безналичный расчёт</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <select>
+                            <option value="" disabled selected>Выбрать вид отгрузки товара</option>
+                            <option>Курьер</option>
+                            <option>Самовывоз</option>
+                            <option>Почта</option>
+                        </select>
+                    </div>
+                    <!-- Кастомное поле файла -->
+                    <div class="form-row custom-file-upload">
+                        <label class="file-label">
+                            <input type="file">
+                            <span class="file-button">Выберите файл</span>
+                        </label>
+                        <span class="file-name">Файл не выбран</span>
+                    </div>
+                </div>
+
+                <!-- Правая колонка -->
+                <div class="form-col-right">
+                    <div class="form-row">
+                        <textarea placeholder="Ваш адрес"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <textarea placeholder="Комментарии к заказу"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">ОФОРМИТЬ ЗАКАЗ</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <script>
+        // Текст для вкладок
+        const tabData = {
+            desc: `
+                <p>Сумка ручной работы, изготовлена из настоящей кожи, как и все изделия в нашей мастерской.</p>
+                <ul style="list-style: none; margin-top: 8px;">
+                    <li style="margin-bottom: 6px;">• <strong>Вес:</strong> 150 гр.</li>
+                    <li>• <strong>Тип застёжки:</strong> нет</li>
+                </ul>
+            `,
+            manufacture: `
+                <p>Каждая сумка создаётся вручную. Мы используем натуральную кожу высшего качества.</p>
+            `
+        };
+
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContentDiv = document.getElementById('tabContent');
+
+        function switchTab(tabId) {
+            tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+            tabContentDiv.innerHTML = tabData[tabId] || '';
+        }
+
+        switchTab('desc');
+        tabBtns.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+        // Смена главного фото по клику на миниатюру
+        const thumbImgs = document.querySelectorAll('.product-thumbs img');
+        const mainImg = document.getElementById('mainProductImage');
+        thumbImgs.forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                thumbImgs.forEach(t => t.classList.remove('active-thumb'));
+                this.classList.add('active-thumb');
+                mainImg.src = this.getAttribute('data-img');
+            });
+        });
+
+        // Отображение имени выбранного файла
+        const fileInput = document.querySelector('.custom-file-upload input[type="file"]');
+        const fileNameSpan = document.querySelector('.custom-file-upload .file-name');
+        if (fileInput && fileNameSpan) {
+            fileInput.addEventListener('change', function() {
+                fileNameSpan.textContent = this.files.length > 0 ? this.files[0].name : 'Файл не выбран';
+            });
+        }
+    </script>
+</body>
+</html>

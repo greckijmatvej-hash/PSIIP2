@@ -1,0 +1,124 @@
+/* Шапка */
+.top-header {
+    width: 900px;
+    margin: 0 auto 20px auto;
+    padding: 15px;
+
+    background: #fff5d6;
+    border: 3px solid #665e00;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.grid-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Подвал */
+.footer {
+    width: 900px;
+    margin: 20px auto 0 auto;
+    padding: 15px;
+
+    background: #fff5d6;
+    border: 3px solid #665e00;
+    border-radius: 10px;
+
+    text-align: center;
+    font-weight: bold;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffcee;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Контейнер сетки */
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    width: 700px; /* фиксированная ширина */
+    margin: 0 auto;
+    gap: 20px;
+
+    justify-content: center; /* ← ВЫРАВНИВАНИЕ ПО ЦЕНТРУ */
+
+    background: #fff5d6;
+    padding: 20px;
+    border: 3px solid #665e00;
+    border-radius: 10px;
+}
+
+
+/* Ячейки */
+.cell {
+    width: 280px; /* фиксированная ширина */
+    background: #b39e14;
+    border: 2px solid #5e6600;
+    border-radius: 8px;
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cell img {
+    width: 100%;
+    border-radius: 6px;
+}
+
+/* Навигация в шапке */
+.top-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin-left: auto; /* меню уходит вправо */
+    padding: 0;
+}
+
+.top-nav a {
+    text-decoration: none;
+    color: #665e00;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.top-nav a:hover {
+    color: #000;
+}
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+    text-align: left; /* ← ссылки по левому краю */
+}
+
+.footer ul li {
+    margin-bottom: 5px;
+}
+
+.footer ul a {
+    text-decoration: none;
+    color: #665700;
+    font-weight: bold;
+}
+

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа - JavaScript</title>
+    
+    <!-- 1-й способ: внешний скрипт (script.js) -->
+    <script src="script.js" defer></script>
+    
+    <!-- 2-й способ: внутренний скрипт в <head> -->
+    <script>
+        // Вспомогательная функция для вывода сообщений на страницу
+        function logToPage(message) {
+            const output = document.getElementById('output');
+            const p = document.createElement('p');
+            p.textContent = message;
+            output.appendChild(p);
+        }
+        
+        // Пример оператора return
+        function sum(a, b) {
+            return a + b;
+        }
+        
+        // Пример if-else
+        function checkAge(age) {
+            if (age >= 18) {
+                return "Совершеннолетний";
+            } else {
+                return "Несовершеннолетний";
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Лабораторная работа по JavaScript</h1>
+    
+    <!-- Блок для вывода результатов -->
+    <div id="output" style="border:1px solid #ccc; padding:10px; margin-bottom:20px;">
+        <strong>Результаты работы скриптов:</strong>
+    </div>
+    
+    <!-- 3-й способ: встроенный скрипт (inline event handler) -->
+    <button onclick="alert('Вы нажали кнопку (inline способ)')">Inline JS (onclick)</button>
+    
+    <!-- 4-й способ: javascript: в ссылке -->
+    <a href="javascript:void(0);" onclick="confirm('Переход отменён?')">Ссылка с javascript:</a>
+    
+    <hr>
+    
+    <h2>1. Операторы if, switch, for, while, do..while, break, continue, return</h2>
+    
+    <button onclick="demoIf()">if / else</button>
+    <button onclick="demoSwitch()">switch</button>
+    <button onclick="demoFor()">for + break</button>
+    <button onclick="demoWhile()">while + continue</button>
+    <button onclick="demoDoWhile()">do..while</button>
+    <button onclick="demoReturn()">return (сумма)</button>
+    
+    <hr>
+    
+    <h2>2. Диалоговые окна</h2>
+    <button onclick="demoAlert()">alert()</button>
+    <button onclick="demoConfirm()">confirm()</button>
+    <button onclick="demoPrompt()">prompt()</button>
+    
+    <script>
+        // 2-й способ (продолжение): внутренний скрипт в конце body
+        
+        // Демонстрация if
+        function demoIf() {
+            let age = prompt("Введите ваш возраст:", 18);
+            if (age !== null) {
+                let result = checkAge(Number(age));
+                logToPage(`if: Возраст ${age} -> ${result}`);
+                alert(result);
+            }
+        }
+        
+        // Демонстрация switch
+        function demoSwitch() {
+            let day = prompt("Введите номер дня недели (1-7):", "3");
+            let dayName;
+            switch (Number(day)) {
+                case 1: dayName = "Понедельник"; break;
+                case 2: dayName = "Вторник"; break;
+                case 3: dayName = "Среда"; break;
+                case 4: dayName = "Четверг"; break;
+                case 5: dayName = "Пятница"; break;
+                case 6: dayName = "Суббота"; break;
+                case 7: dayName = "Воскресенье"; break;
+                default: dayName = "Неверный ввод";
+            }
+            logToPage(`switch: ${day} -> ${dayName}`);
+            alert(dayName);
+        }
+        
+        // Демонстрация for + break
+        function demoFor() {
+            let numbers = [];
+            for (let i = 1; i <= 10; i++) {
+                if (i === 6) break;  // прерываем цикл на 6
+                numbers.push(i);
+            }
+            let msg = `for с break (до 6): ${numbers.join(", ")}`;
+            logToPage(msg);
+            alert(msg);
+        }
+        
+        // Демонстрация while + continue
+        function demoWhile() {
+            let i = 0;
+            let evens = [];
+            while (i < 10) {
+                i++;
+                if (i % 2 !== 0) continue; // пропускаем нечётные
+                evens.push(i);
+            }
+            let msg = `while + continue (чётные числа до 10): ${evens.join(", ")}`;
+            logToPage(msg);
+            alert(msg);
+        }
+        
+        // Демонстрация do..while
+        function demoDoWhile() {
+            let i = 1;
+            let result = [];
+            do {
+                result.push(i);
+                i++;
+            } while (i <= 5);
+            let msg = `do..while: [${result.join(", ")}]`;
+            logToPage(msg);
+            alert(msg);
+        }
+        
+        // Демонстрация return
+        function demoReturn() {
+            let a = Number(prompt("Введите первое число:", "5"));
+            let b = Number(prompt("Введите второе число:", "3"));
+            let s = sum(a, b);
+            let msg = `return: сумма ${a} + ${b} = ${s}`;
+            logToPage(msg);
+            alert(msg);
+        }
+        
+        // Диалоговые окна
+        function demoAlert() {
+            alert("Это сообщение от alert()");
+            logToPage("alert() показано");
+        }
+        
+        function demoConfirm() {
+            let answer = confirm("Вы действительно хотите продолжить?");
+            let msg = answer ? "Вы нажали ОК" : "Вы нажали Отмена";
+            logToPage(`confirm() -> ${msg}`);
+            alert(msg);
+        }
+        
+        function demoPrompt() {
+            let name = prompt("Введите ваше имя:", "Гость");
+            if (name !== null) {
+                let msg = `Привет, ${name}!`;
+                logToPage(`prompt() -> ${msg}`);
+                alert(msg);
+            } else {
+                logToPage(`prompt() отменён`);
+                alert("Вы отменили ввод");
+            }
+        }
+        
+        // Логируем старт страницы
+        logToPage("Страница загружена. Внешний скрипт подключён.");
+    </script>
+</body>
+</html>

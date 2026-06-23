@@ -1,0 +1,28 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #eef3ff;
+    font-family: Arial, sans-serif;
+    padding: 40px;
+}
+
+.block-demo {
+    width: 300px;
+    height: 150px;
+
+    padding: 20px;
+    margin: 40px auto;
+
+    border: 5px solid #003399;
+    border-radius: 12px;
+
+    background: #cfe0ff;
+
+    box-shadow: 0 0 15px rgba(0,0,0,0.25);
+
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.4;
+}
